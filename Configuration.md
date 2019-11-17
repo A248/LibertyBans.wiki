@@ -26,6 +26,10 @@ ArimBans' configuration uses YAML. Feel free to use [Online Yaml Parser](https:/
 * `console-display` - text to display for the server console
 * `date` - date formatting style to use
 
+**Priorities** - ADUO
+* `bans` - internal EventPriority
+* `mutes` - internal EventPriority
+
 **Fetchers** - ADUO
 
 By default, ArimBans will first check the local cache, then query Electroid's API, and finally query the Mojang API. The more fetchers are disabled, the more "player not found" messages you will receive. If the internal and/or ashcon fetchers are disabled, the mojang rate limit will be reached much faster (which is bad!). *It is highly discouraged to disable the ashcon fetcher for Bungeecord, since Bungeecord does not have an internal fetcher!*
