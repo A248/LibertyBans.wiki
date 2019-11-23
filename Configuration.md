@@ -50,7 +50,7 @@ EventPriority values are Bukkit's and BungeeCord's framework for plugins' access
 
 By default, ArimBans will first check the local cache, then query Electroid's API, and finally query the Mojang API. The more fetchers are disabled, the more "player not found" messages you will receive. If the internal and/or ashcon fetchers are disabled, the mojang rate limit will be reached much faster (which is bad!). *It is highly discouraged to disable the ashcon fetcher for BungeeCord, since BungeeCord does not have an internal fetcher!*
 * `internal` - whether to use the local cache to query UUIDs/names (Bukkit only)
-* `ashcon` - whether to use Electroid's third-party service to query UUIDs/names. [Electroid's API](https://github.com/Electroid/mojang-api) isn't rate-limited.
+* `ashcon` - whether to use [Electroid's API](https://github.com/Electroid/mojang-api), which isn't rate-limited.
 * `mojang` - whether to use the rate-limited [official Mojang API](https://wiki.vg/Mojang_API).
 
 **Other**
