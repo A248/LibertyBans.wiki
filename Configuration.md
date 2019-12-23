@@ -1,45 +1,48 @@
 ArimBans' configuration uses YAML. Feel free to use [Online Yaml Parser](https://yaml-online-parser.appspot.com) to validate config files.
 
-**ADUO** = "advanced users only." You should only change an ADUO config section if you know what it does OR if you had a problem and I told you to.
+# Reloading the config
+
+You can reload the configuration with `/arimbans reload`. You must have the necessary [permissions](https://github.com/A248/ArimBans/wiki/Permissions) to do this.
 
 ## config.yml
 
 **Storage**
 * `mode` - 'mysql' or 'file'. If MySQL is selected, you will have to input your authentication credentials.
+* `table-prefix` - optional
 
-  * file *(applicable when using File storage mode)*
-    * `url` - ADUO
+* file - *(applicable when using File storage mode)*
+  * `url` - don't touch this unless you know what you are doing
 
-  * mysql *(applicable when using MySQL storage mode)*
-    * `host` - MySQL host, 'localhost' if on the same machine
-    * `port` - MySQL port, default 3306
-    * `database` - database name
-    * `user` - username
-    * `password` - password
-    * `url` - ADUO
-* `min-connections` - internal setting, you can just leave this as default
-* `max-connections` - internal setting, you can just leave this as default
+* mysql - *(only applicable when using MySQL storage mode)*
+  * `host` - MySQL host, 'localhost' if on the same machine
+  * `port` - MySQL port, default 3306
+  * `database` - database name
+  * `user` - username
+  * `password` - password
+  * `url` - don't touch this unless you know what you are doing
+
+* `restart-on-reload` - experimental option, default false (off). If turned on
 
 **Formatting**
 * `use-json` - whether to encode JSON in the json.sk formatting style. A lot of chat-based features will be rendered inoperative if you turn this off.
+* `permanent-arguments` - if a staff member specifies these as a time-argument, it is understood to mean a permanent duration. E.g., this bans ExamplePlayer permanently */ban player1 permanent You are banned permanently*.
 * `permanent-display` - text to display for permanent punishments
 * `console-display` - text to display for the server console
-* `date` - date formatting style to use
+* `date` - date formatting style to use. dd -> days, MM -> months, yyyy -> years, HH -> hours, mm-> minutes, ss -> seconds.
 
 **Commands**
 * `op-protection` - if true, OPs will have no permissions. Otherwise, they have all permissions.
-* `detection` - see below
-  * `strict-mode` - if on, ArimBans ignores all detection options below and enforces strict checking
-  * `ip-listing` - whether to display IP addresses for a player
-  * `time-detection` - whether to accept time parameters on all commands
+* `reasons`
+  * `permit-blank` - whether to allow admins to specify blank reasons.
+  * `default-reason` - if `permit-blank` is turned on and a blank reason is specified, `default-reason` will be displayed as the reason.
+* `confirm-unpunish`
+  * `unbans` - if true, ArimBans will ask you for confirmation when unbanning players. E.g., you will receive a message "Are you sure you want to...? Click here if yes"
+  * `unmutes` - if true, ArimBans will ask you for confirmation when unmuting players
+  * `unwarns` - if true, ArimBans will ask you for confirmation when unwarning players
+* `rollback-detail` - optional setting. If false, the rollback command will be less verbose.
+* `block for muted` - a list of commands muted players cannot use
 
-By default, ArimBans will do its job to detect command arguments (`strict-mode` will disable all such detection).
-
-Example 1 - **ip-listing**: If you run `/ipban randomPlayer1 Test`, ArimBans will fetch randomPlayer1's IP addresses and ask you which one to ban. It will NOT ban "randomPlayer1" as if it were an IP address. This is called **ip-listing**. If ip-listing is turned off, you will receive an error message.
-
-Example 2 - **time-detection**: If you run `/ban ProPlayer1 24d Banned for 24 days because I said so!`, ArimBans will act as if you had used `/tempban ProPlayer1 24d Banned for 24 days because I said so!`. This is called **time-detection**. If time-detection is turned off, the ban in this example becomes permanent.
-
-### Everything in config.yml from here on is ADUO ###
+### Everything in config.yml from here on is optional ###
 
 **Priorities** - See below
 EventPriority values are Bukkit's and BungeeCord's framework for plugins' access to events. If a plugin has a higher priority for an event, it will listen to that event after lesser plugins.
@@ -48,14 +51,24 @@ EventPriority values are Bukkit's and BungeeCord's framework for plugins' access
 
 **Fetchers**
 
-By default, ArimBans will first check the local cache, then query Electroid's API, and finally query the Mojang API. The more fetchers are disabled, the more "player not found" messages you will receive. If the internal and/or ashcon fetchers are disabled, the mojang rate limit will be reached much faster (which is bad!). *It is highly discouraged to disable the ashcon fetcher for BungeeCord, since BungeeCord does not have an internal fetcher!*
-* `internal` - whether to use the local cache to query UUIDs/names (Bukkit only)
-* `ashcon` - whether to use [Electroid's API](https://github.com/Electroid/mojang-api), which isn't rate-limited.
-* `mojang` - whether to use the rate-limited [official Mojang API](https://wiki.vg/Mojang_API).
+* `uuids` - which UUID API sites to query
+  By default, ArimBans will first check the local cache, then query Electroid's API, and finally query the Mojang API. The more fetchers are disabled, the more "player not found" messages you will receive. If the internal and/or ashcon fetchers are disabled, the mojang rate limit will be reached much faster (which is bad!). *It is highly discouraged to disable the ashcon fetcher for BungeeCord, since BungeeCord does not have an internal fetcher!*
+  * `internal` - whether to use the local cache to query UUIDs/names (Bukkit only)
+  * `ashcon` - whether to use [Electroid's API](https://github.com/Electroid/mojang-api), which isn't rate-limited.
+  * `mojang` - whether to use the rate-limited [official Mojang API](https://wiki.vg/Mojang_API).
+* `ips` - which geo-ip-checking sites to query
+  * `ipStack`
+    * `enable` - if you want to use ipstack, you must signup at [ipstack.com](https://ipstack.com)
+    * `key` - ipstack requires a key. See their website for details.
+  * `freeGeoIp` - enable [freegeoip.app](https://freegeoip.app)
+  * `ipApi` - enable [ipapi.co](https://ipapi.co)
+
+**Logs**
+* `log-to-console-threshold` - integer threshold at which logs to the internal plugin log are sent to the main server console. The lower the value, the more messages in server console. All messages, regardless, are in /plugins/ArimBans/logs/.
+* `log-directory-keep-alive` - how long, in days, to preserve old log directories before automatically deleting them.
 
 **Other**
-* `config-version:` - DO NOT TOUCH. If you do, your config.yml will reset.
-* `plugin-version:` - DO NOT TOUCH. Internal plugin value.
+* `do-not-touch-version:` - DO NOT TOUCH. If you do, your config.yml will reset.
 
 ## messages.yml
 
