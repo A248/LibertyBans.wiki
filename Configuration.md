@@ -1,8 +1,10 @@
 ArimBans' configuration uses YAML. Feel free to use [Online Yaml Parser](https://yaml-online-parser.appspot.com) to validate config files.
 
-# Reloading the config
+### Reloading the config
 
-You can reload the configuration with `/arimbans reload`. You must have the necessary [permissions](https://github.com/A248/ArimBans/wiki/Permissions) to do this.
+You can reload most of the configuration with `/arimbans reload`. You must have the necessary [permissions](https://github.com/A248/ArimBans/wiki/Permissions) to do this.
+
+Some configuration sections cannot be reloaded by command. For the storage settings, you must restart the server.
 
 ## config.yml
 
@@ -72,7 +74,53 @@ EventPriority values are Bukkit's and BungeeCord's framework for plugins' access
 
 ## messages.yml
 
-### Everything from here on is ADUO ###
+The messages.yml file should be mostly self-explanatory. However, if you are unsure, refer here for information.
+
+* `all` - these settings apply to all/most commands
+  * `prefix`
+    * `enable` - whether to prefix all messages
+    * `value` - the prefix itself
+  * `base-permission-message` - permission denied message for the main command, `/arimbans`
+  * `invalid`
+    * `uuid` - if the argument specified is not a valid playername or player UUID.
+    * `ip` - if the argument specified is not a valid IP.
+    * `both` - if the argument specified is neither a valid IP nor playername nor UUID.
+  * `ip-selector` - some commands support the ip selector feature. If you specify a player but the command requires an IP address, you will be provided with all the IPs of the specified player and asked to choose.
+    * `message` - the message itself
+    * `element` - a part of the message. This will be put together and become the `%LIST%` variable in the `message`
+  * `usage` - usage message for the main command, `/arimbans`
+
+**Additions** *(applies to adding punishments)*
+* `bans`
+  * `usage` - usage message
+  * `permission`
+    * `command` - permission message for /ban
+    * `no-ip` - permission message for ip-banning
+    * `time` - permission message for time permissions
+    * `dur-perms` - see the [permissions page](https://github.com/A248/ArimBans/wiki/Permissions) for further information on duration-based permissions.
+  * `error`
+    * `conflicting` - if there is a conflicting punishment. A player cannot be banned twice at the same time.
+    * `exempt` - if the target player is exempt from bans. See the [permissions page](https://github.com/A248/ArimBans/wiki/Permissions) for further information on exemptions.
+  * `successful`
+    * `message` - the message to display on successful punishment
+    * `notification` - the notification to send to all staff members with applicable permissions
+  * `layout` - what the banned player will see when kicked/disconnected from the server
+* `mutes` - similar to bans, but for mutes
+* `warns` - similar to bans, but for warns. There is no conflicting error message because a player can have multiple active mutes.
+* `kicks` - similar to bans, but for kicks. There are some sections which are different because kicks cannot be applied to online players.
+
+**Removals**
+* `bans`
+  * `usage` - usage message
+  * `permission`
+    * `command` - permission message for /unban
+    * `no-ip` - permission for unbanning IPs
+  * `error`
+    * `not-found` - if the ban was not found
+    * `confirm` - confirmation message sent if configured in config.yml settings
+  * `successful`
+
+**WIP**
 
 **Other** - ADUO
 * `version:` - DO NOT TOUCH. If you do, your messages.yml will reset.
