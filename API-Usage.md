@@ -1,5 +1,3 @@
-# API Usage
-
 ## Adding the dependency ##
 
 ### Eclipse ###
