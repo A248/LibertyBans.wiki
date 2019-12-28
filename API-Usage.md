@@ -90,4 +90,4 @@ Check if a player is muted or banned:
 
 ## Advanced Usage ##
 
-A javadoc is coming soon.
+See the [Javadoc](https://git.arim.space/javadoc/ArimBans)
