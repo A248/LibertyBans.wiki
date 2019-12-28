@@ -6,8 +6,9 @@ Eclipse: Rightclick on Project > Properties > Java Build Path > Libraries > Add 
 
 ### Maven ###
 
-Dependency:
-``` xml
+Maven dependency:
+
+```xml
 <dependency>
 	<groupId>space.arim</groupId>
 	<artifactId>bans-api</artifactId>
@@ -15,11 +16,12 @@ Dependency:
 </dependency>
 ```
 
-Repository:
-```xml
+Maven repository:
+
+``` xml
 <repository>
-	<id>arim-repo</id>
-	<url>https://www.arim.space/repo/repository/maven-snapshots/</url>
+  <id>arim-repo</id>
+  <url>https://www.arim.space/repo/repository/maven-snapshots/</url>
 </repository>
 ```
 
