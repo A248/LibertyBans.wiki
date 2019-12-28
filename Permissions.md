@@ -9,7 +9,7 @@
 * `arimbans.ban.dur.<timespan>` - permission to ban players for an amount of time.
   * Use _arimbans.ban.dur.perm_ for permanent duration.
   * The timespan follows the same format as for commands. Thus `arimbans.ban.dur.6d` grants permission to ban for six days at most.
-  * If a player has duration permissions, the longer duration is used.
+  * If a player has multiple duration permissions, the longest duration is used.
 * `arimbans.ban.notify` - receive notifications for bans and unbans
 
 *Some permissions plugins do not support offline player permission checks.
