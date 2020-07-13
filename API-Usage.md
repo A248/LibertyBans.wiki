@@ -1,9 +1,5 @@
 ## Adding the dependency ##
 
-### Eclipse ###
-
-Eclipse: Rightclick on Project > Properties > Java Build Path > Libraries > Add external JARs > select ArimBans3_v{VERSION}.jar
-
 ### Maven ###
 
 Maven dependency:
