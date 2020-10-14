@@ -23,7 +23,7 @@ Examples:
 
 ### Commands
 
-The basic format for /ban, /mute, and /warn is `/<command> <target> <time> <reason>`
+The basic format for /ban, /mute, and /warn is `/<command> <target> [time] <reason>`
 
 When you ban/mute/warn a player, if you do not specify a time argument, the player will be banned permanently.
 E.g.:
