@@ -17,3 +17,6 @@ You must have the necessary [permissions](https://github.com/A248/LibertyBansBan
 ### Restarting the plugin
 
 For settings in sql.yml, you need to either fully restart your server, or use LibertyBans' restart command:
+```
+/libertybans restart
+```
