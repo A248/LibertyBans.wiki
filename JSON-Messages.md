@@ -1,6 +1,4 @@
-JSON messages in ArimBans are based on RezzedUp's [json.sk](https://www.spigotmc.org/resources/json-sk.8851/). If you are a Skript developer and/or already use json.sk formatting, you don't need to read this guide. All json-enabled messages in ArimBans follow json.sk formatting.
-
-All messages, JSON or not, use the color codes.
+JSON messages in LibertyBans are based on RezzedUp's [json.sk](https://www.spigotmc.org/resources/json-sk.8851/). If you have used Skript's JSON.sk or otherwise already use json.sk formatting, you don't need to read this guide. All messages can use json.sk formatting.
 
 ### What is JSON in Minecraft? ###
 
@@ -8,13 +6,7 @@ JSON is a way of sending complex messages to players. JSON lets you send hoverab
 
 You may be familiar with the `/tellraw` command. Using /tellraw, you can send JSON messages to other players. However, the format of tellraw is not the best. It looks like: `tellraw @a ["",{"text":"Basic","bold":true,"color":"yellow"},{"text":" tellraw example with ","color":"yellow"},{"text":"tooltip","color":"yellow","hoverEvent":{"action":"show_text","value":"Hey look at this"}},{"text":" and ","color":"yellow"},{"text":"command","color":"yellow","clickEvent":{"action":"run_command","value":"/kill"}}]`.
 
-### How do I use JSON ###
-
-**1.)** Make sure json is enabled in config.yml
-
-**2.)** Use JSON formatting in your messages.
-
-### What is the JSON Format? ###
+### How do I use the JSON Format?
 
 The JSON format revolves around **clusters**. You can create a new cluster like so:
 `this is part 1.||part 2 - a new cluser!`
@@ -39,7 +31,10 @@ Results in:
 ![Result_image1](https://forums.skunity.com/proxy.php?image=http%3A%2F%2Fi.imgur.com%2FxlnlX02.png&hash=6ddea201bd1e8d0d7777251e170db8e5)
 ![Result_image2](https://forums.skunity.com/proxy.php?image=http%3A%2F%2Fi.imgur.com%2FSAgQUJu.png&hash=139e3eb609502c721866df80d612efb8)
 
-### Remember ###
+Note that JSON messages are only for chat. Putting them in kick messages, for example, will have no effect.
 
-* JSON messages are only for chat. Putting them in ban messages, for example, will have no effect.
-* By using JSON formatting, you forfeit the normal usage of "||" in your messages. "||" are used for formatting only.
+### Escaping the JSON syntax
+
+To escape double pipes, double them (use quadruple pipes):
+
+`This is a double pipe: ||||` results in `This is a double pipe: ||`
