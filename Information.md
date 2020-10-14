@@ -3,9 +3,7 @@
 There are 4 types:
 Ban, Mute, Kick, and Warn.
 
-Each punishment may apply to a player or IP address.
-* If applied to an IP address, and `strict-ip-checking` is turned ON in config.yml, the punishment will be enforced on each player who has ever used that IP address.
-* If applied to an IP address, and `strict-ip-checking` is turned OFF in config.yml, the punishment will only be applied to players whose latest IP address is that IP address.
+Each punishment may apply to a player or IP address. How IP address-based punishments are enforced depends on your configuration's address-strictness option.
 
 ### Time Formatting
 Time formatting follows a simple formula:
@@ -13,7 +11,7 @@ Time formatting follows a simple formula:
 
 Available time units:
 * m = minutes
-* h/hr = hours
+* h = hours
 * d = days
 * mo = months
 
