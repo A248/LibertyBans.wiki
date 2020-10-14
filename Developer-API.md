@@ -113,7 +113,8 @@ If you don't have a punishment instance on hand, you can use the `PunishmentRevo
 		PunishmentRevoker revoker = libertyBans.getRevoker();
 
 		// Relies on the fact a single victim can only have 1 active ban
-		return revoker.revokeByTypeAndVictim(PunishmentType.BAN, PlayerVictim.of(bannedPlayer)).undoPunishment().thenAccept((undone) -> {
+		RevocationOrder revocationOrder = revoker.revokeByTypeAndVictim(PunishmentType.BAN, PlayerVictim.of(bannedPlayer));
+		return revocationOrder.undoPunishment().thenAccept((undone) -> {
 			if (undone) {
 				// ban existed and was undone
 			} else {
