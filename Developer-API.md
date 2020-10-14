@@ -35,6 +35,10 @@ With maven, this would be applied as follows:
 </repositories>
 ```
 
+### Javadoc
+
+The javadocs are attached to the artifact and your IDE should be able to download them.
+
 ## API Usage
 
 ### Getting the instance
@@ -44,13 +48,9 @@ The first step to use the API is to get the instance of LibertyBans installed. T
 ```java
 public class YourClass {
 
-	private final LibertyBans libertyBans;
+	private final LibertyBans libertyBans = findLibertyBansInstance();
 	
-	public YourClass() {
-		libertyBans = findLibertyBansInstance();
-	}
-	
-	private LibertyBans findLibertyBansInstance() {
+	private static LibertyBans findLibertyBansInstance() {
 		 Omnibus omnibus = OmnibusProvider.getOmnibus();
 		 LibertyBans instance = omnibus.getRegistry().getProvider(LibertyBans.class);
 		 if (instance == null) {
@@ -64,18 +64,19 @@ public class YourClass {
 
 ### Adding Punishments
 
-Creating punishments starts with a `DraftPunishment`. The draft punishment is sent to LibertyBans, which will add the punishment to the database and return a full `Punishment`.
+Creating punishments starts with a `DraftPunishment`, which is obtained from `PunishmentDrafter`. The draft punishment is sent to LibertyBans, which will add the punishment to the database and return a full `Punishment`.
 
 Building on the previous example, here's what that might look like.
 
 ```java
 	public void banPlayerUsingLibertyBans(UUID uuidToBan) {
 
-		Scope scope = libertyBans.getScopeManager().globalScope();
-		DraftPunishment draftBan = new DraftPunishment.Builder().type(PunishmentType.BAN).victim(PlayerVictim.of(uuidToBan))
-				.operator(ConsoleOperator.INSTANCE).reason("Because I said so").scope(scope).build();
+		PunishmentDrafter drafter = libertyBans.getDrafter();
 
-		libertyBans.getEnactor().enactPunishment(draftBan).thenAcceptSync((punishment) -> {
+		DraftPunishment draftBan = drafter.draftBuilder().type(PunishmentType.BAN).victim(PlayerVictim.of(uuidToBan))
+				.reason("Because I said so").build();
+
+		draftBan.enactPunishment().thenAcceptSync((punishment) -> {
 
 			// In this example it is assumed you have a logger
 			// You should not copy and paste examples verbatim
@@ -87,4 +88,44 @@ Building on the previous example, here's what that might look like.
 		});
 	}
 ```
-    
+
+### Getting Punishments
+
+There is a comprehensive punishment selection API which allows you to retrieve punishments with certain details. For example, to get all mutes issued nu a specific staff member:
+
+```java
+	public CentralisedFuture<Set<Punishment>> getMutesFrom(UUID staffMemberUuid) {
+		PunishmentSelector selector = libertyBans.getSelector();
+		
+		return selector.selectionBuilder().operator(PlayerOperator.of(staffMemberUuid)).type(PunishmentType.MUTE)
+				.build().getAllSpecificPunishments();
+	}
+```
+
+### Removing Punishments
+
+Assuming you already have a `Punishment` instance, `Punishment#undoPunishment` will remove the punishment easily.
+
+If you don't have a punishment instance on hand, you can use the `PunishmentRevoker`:
+
+```java
+	public CentralisedFuture<?> revokeBanFor(UUID bannedPlayer) {
+		PunishmentRevoker revoker = libertyBans.getRevoker();
+
+		// Relies on the fact a single victim can only have 1 active ban
+		return revoker.revokeByTypeAndVictim(PunishmentType.BAN, PlayerVictim.of(bannedPlayer)).undoPunishment().thenAccept((undone) -> {
+			if (undone) {
+				// ban existed and was undone
+			} else {
+				// there was no ban
+			}
+		});
+	}
+```
+
+
+### CentralisedFuture
+
+As you may have noticed, CentralisedFuture is a subclass of CompletableFuture. You can use CompletableFuture to decouple your plugin from LibertyBans, but you may also want to take advantage of the *Sync* methods on CentralisedFuture.
+
+The sync methods allow you to run callbacks and operations on the main thread similarly how to the *Async* methods run on the common ForkJoinPool. Additionally, CentralisedFuture#join is enhanced to prevent deadlocks should you use `join()`, `get()`, or `get(long, TimeUnit)` while on the main thread.
