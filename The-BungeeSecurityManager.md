@@ -14,5 +14,3 @@ The BungeeSecurityManager makes it harder for plugins to run tasks asynchronousl
 The SecurityManager does not provide any real security. It has never prevented malicious code or plugins, and it will never do so. If you allow untrusted code execution, no SecurityManager will save you. You are at the whim of whichever attacker gained access to your system.
 
 In reality, the SecurityManager is a tool used by Java applications to strengthen the integrity of executing code by defining access checks for privileged actions. However, BungeeCord has implemented it poorly, causing unnecessary headaches for plugin developers and users.
-
-Some BungeeCord users may be using a serious SecurityManager and wish to keep it. In that case, enabling the system property `-Dspace.arim.libertybans.env.bungee.legitSecurityManager=true` tells LibertyBans not to disable the SecurityManager.
