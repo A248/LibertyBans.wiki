@@ -1,42 +1,39 @@
 ### Bans ###
 
-* `arimbans.ban.do` - required for banning
-* `arimbans.ban.undo` - required for unbanning
-* `arimbans.ban.use` - ban _players_
-* `arimbans.ban.ip` - ban _IPs_
-* `arimbans.ban.exempt` - if players have this permission*, they cannot be banned except by players who have the next permission
-* `arimbans.ban.exempt.bypass` - ability to bypass ban exemption
-* `arimbans.ban.dur.<timespan>` - permission to ban players for an amount of time.
-  * Use _arimbans.ban.dur.perm_ for permanent duration.
-  * The timespan follows the same format as for commands. Thus `arimbans.ban.dur.6d` grants permission to ban for six days at most.
-  * If a player has multiple duration permissions, the longest duration is used.
-* `arimbans.ban.notify` - receive notifications for bans and unbans
+* `libertybans.ban.command` - required as a prerequisite for banning
+* `libertybans.ban.ip` - required for banning _IPs_
+* `libertybans.ban.undo` - required for unbanning
+* `libertybans.ban.notify` - receive notifications for bans
+* `libertybans.ban.unnotify` - receive notifications for unbans
 
-*Some permissions plugins do not support offline player permission checks.
+* *If duration permissions are enabled:* `libertybans.ban.dur.<timespan>` is needed to ban players for an amount of time.
+  * Use _libertybans.ban.dur.perm_ for permanent duration.
+  * The timespan follows the same format as for commands. `arimbans.ban.dur.6d` grants permission to ban for six days at most.
+  * If a player has multiple duration permissions, the longest duration is used.
+
+A player must have all the relevant permissions in order to execute a ban. For example, `/ban A248 30d Banned!` requires the permissions libertybans.ban.command. If duration permissions are enabled, libertybans.ban.dur.30d or a longer duration permission is required. Using /ipban, libertybans.ban.ip would be additionally required.
 
 ### Mutes ###
 
-Mute permissions are similar to ban permissions, except that they start with `arimbans.mute` instead.
+Mute permissions are similar to ban permissions, except that they start with `libertybans.mute` instead.
 
 ### Warn ###
 
-Warn permissions are similar to ban permissions, except that they start with `arimbans.warn` instead.
+Warn permissions are similar to ban permissions, except that they start with `libertybans.warn` instead.
 
 ### Kicks ###
 
-Kick permissions are similar to ban permissions, except that they start with `arimbans.kick` instead. Also, there are no duration permissions for kicks.
+Kick permissions are similar to ban permissions, except that they start with `libertybans.kick` instead. Also, there are no duration permissions for kicks.
 
-### Everything Else ###
+## Lists
 
-These should be all self-explanatory:
-* `arimbans.banlist`
-* `arimbans.mutelist`
-* `arimbans.history`
-* `arimbans.warns`
-* `arimbans.status`
-* `arimbans.iplookup`
-* `arimbans.geoip`
-* `arimbans.alts`
-* `arimbans.blame`
-* `arimbans.rollback`
-* `arimbans.editreason`
+* `libertybans.list.banlist` - /banlist
+* `libertybans.list.mutelist` - /mutelist
+* `libertybans.list.history` - /history
+* `libertybans.list.warns` - /warns
+* `libertybans.list.blame` - /blame
+
+## Everything Else
+
+* `libertybans.admin.reload` - /libertybans reload
+* `libertybans.admin.restart` - /libertybans restart
