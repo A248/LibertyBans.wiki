@@ -2,7 +2,8 @@
 
 * `libertybans.ban.command` - required as a prerequisite for banning
 * `libertybans.ban.ip` - required for banning _IPs_
-* `libertybans.ban.undo` - required for unbanning
+* `libertybans.ban.undo` - required as a prerequisite for unbanning
+* `libertybans.ban.undoip` - required for unbanning _IPs_
 * `libertybans.ban.notify` - receive notifications for bans
 * `libertybans.ban.unnotify` - receive notifications for unbans
 
@@ -11,7 +12,8 @@
   * The timespan follows the same format as for commands. `arimbans.ban.dur.6d` grants permission to ban for six days at most.
   * If a player has multiple duration permissions, the longest duration is used.
 
-A player must have all the relevant permissions in order to execute a ban. For example, `/ban A248 30d Banned!` requires the permissions libertybans.ban.command. If duration permissions are enabled, libertybans.ban.dur.30d or a longer duration permission is required. Using /ipban, libertybans.ban.ip would be additionally required.
+A player must have all the relevant permissions in order to execute or undo a ban. Some examples:
+* `/ban A248 30d Banned!` requires the permissions libertybans.ban.command. If duration permissions are enabled, libertybans.ban.dur.30d or a longer duration permission is required. Using /ipban, libertybans.ban.ip would be additionally required.
 
 ### Mutes ###
 
