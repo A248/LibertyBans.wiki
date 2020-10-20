@@ -1,3 +1,3 @@
-Welcome to the ArimBans wiki!
+Welcome to the LibertyBans wiki.
 
-More information coming soon.
+Please use the sidebar to navigate to the page of your choice.
