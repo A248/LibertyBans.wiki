@@ -106,6 +106,10 @@ LibertyBans requires Java 11 whereas AdvancedBan permits Java 8.
 
 Using MySQL in either plugin is optional. However, in LibertyBans, you also have to use a modern MySQL or MariaDB version. At least MySQL 5.7 or MariaDB 10.2 is required.
 
+## Platform Support
+
+Both AdvancedBan and LibertyBans support Spigot/Paper and BungeeCord/Waterfall. AdvancedBan does not currently support Velocity.
+
 # Features
 
 AdvancedBan has more features. It has punishment layouts and player notes, for example.
