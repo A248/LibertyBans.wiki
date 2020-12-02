@@ -34,9 +34,9 @@ Note that *synchronous*, in this context, does **not** mean "on the main thread"
 
 ### Thread safety
 
-Parts of AdvancedBan's code are not thread safe. This has lead to many subtle bugs, which are still plaguing AdvancedBan.
+Parts of AdvancedBan's code are not thread safe. This has lead to many subtle bugs, which are still plaguing AdvancedBan. Moreover, AdvancedBan does not place much of an emphasis on synchronisation.
 
-I will not claim LibertyBans is guaranteed to be thread safe, because there is no significant program which is 100% bug-free. However, there have never been any known synchronisation issues, and the strongest effort is made to ensure thread safety at every step.
+In LibertyBans, there have never been any known synchronisation issues to-date, which is impressive considering how difficult concurrency is to get right. The strongest effort is made to ensure thread safety at every step. Luckily, the database-driven design reduces much of the statefulness of the plugin.
 
 # Other Details
 
@@ -68,7 +68,7 @@ LibertyBans is made with full Unicode support in mind.
 
 ## Versioning Policy
 
-LibertyBans follows strict semantic versioning. This means that updates a single major release (e.g. 1.x or 2.x) will not introduce breaking changes. Semantic versioning makes developing dependent plugins much easier, because it ensures compatibility with a clearly stated number.
+LibertyBans follows strict semantic versioning. This means that updates a single major release (e.g. 1.x or 2.x) will not introduce breaking changes. Semantic versioning makes developing dependent plugins much easier, because it ensures compatibility with a clearly stated number. It means updating the plugin within the same major release won't break your setup.
 
 AdvancedBan does not follow semver. On the contrary, it has made breaking changes within minor versions. For example, 2.3.0 is not guaranteed to be compatible with 2.2.1. As another example, version 2.1.6 changed the format of notify permissions.
 
@@ -90,7 +90,7 @@ An example of this difference in philosophy is a bug in AdvancedBan which causes
 
 > Unhandled exception during tab completion for command '/tempban Siikeee ' in plugin Essentials v2.18.1.0
 
-Even though it is AdvancedBan which is managing the command. References: https://pastebin.com/v46X9J2M and https://github.com/DevLeoko/AdvancedBan/pull/373
+Even though it is AdvancedBan which is managing the /tempban command. References: https://pastebin.com/v46X9J2M and https://github.com/DevLeoko/AdvancedBan/pull/373
 
 LibertyBans believes in better stewardship and will not take over other plugins' commands. If there is a conflicting command, users should solve the conflict through the correct means (using the server's commands.yml, defining aliases, etc.).
 
@@ -108,7 +108,7 @@ Using MySQL in either plugin is optional. However, in LibertyBans, you also have
 
 ## Platform Support
 
-Both AdvancedBan and LibertyBans support Spigot/Paper and BungeeCord/Waterfall. AdvancedBan does not currently support Velocity.
+Both AdvancedBan and LibertyBans support Spigot/Paper and BungeeCord/Waterfall. AdvancedBan does not currently support Velocity, though there is work ongoing to add support.
 
 # Features
 
