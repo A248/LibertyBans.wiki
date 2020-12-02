@@ -94,7 +94,7 @@ Building on the previous example, here's what that might look like.
 There is a comprehensive punishment selection API which allows you to retrieve punishments with certain details. For example, to get all mutes issued nu a specific staff member:
 
 ```java
-	public CentralisedFuture<Set<Punishment>> getMutesFrom(UUID staffMemberUuid) {
+	public ReactionStage<Set<Punishment>> getMutesFrom(UUID staffMemberUuid) {
 		PunishmentSelector selector = libertyBans.getSelector();
 		
 		return selector.selectionBuilder().operator(PlayerOperator.of(staffMemberUuid)).type(PunishmentType.MUTE)
@@ -109,7 +109,7 @@ Assuming you already have a `Punishment` instance, `Punishment#undoPunishment` w
 If you don't have a punishment instance on hand, you can use the `PunishmentRevoker`:
 
 ```java
-	public CentralisedFuture<?> revokeBanFor(UUID bannedPlayer) {
+	public ReactionStage<?> revokeBanFor(UUID bannedPlayer) {
 		PunishmentRevoker revoker = libertyBans.getRevoker();
 
 		// Relies on the fact a single victim can only have 1 active ban
@@ -125,8 +125,24 @@ If you don't have a punishment instance on hand, you can use the `PunishmentRevo
 ```
 
 
-### CentralisedFuture
+### ReactionStage
 
-As you may have noticed, CentralisedFuture is a subclass of CompletableFuture. You can use CompletableFuture to decouple your plugin from LibertyBans, but you may also want to take advantage of the *Sync* methods on CentralisedFuture.
+As you may have noticed, ReactionStage is a subinterface of CompletionStage. It can be converted to a CentralisedFuture, which is a subclass of CompletableFuture, via `toCompletableFuture`. **If you have not used CompletableFuture or CompletionStage before, you will need to understand those classes first.**
 
-The sync methods allow you to run callbacks and operations on the main thread similarly how to the *Async* methods run on the common ForkJoinPool. Additionally, CentralisedFuture#join is enhanced to prevent deadlocks should you use `join()`, `get()`, or `get(long, TimeUnit)` while on the main thread.
+ReactionStage/CentralisedFuture is analogous to CompletionStage/CompletableFuture. They're almost exactly the same - ReactionStage/CentralisedFuture extend CompletionStage/CompletableFuture and add a couple more methods.
+
+You can use CompletionStage/CompletableFuture to decouple your plugin from LibertyBans, but you may also want to take advantage of the *Sync* methods on CentralisedFuture.
+
+The sync methods allow you to run callbacks and operations on the main thread similarly how to the *Async* methods run on the common ForkJoinPool. Additionally, CentralisedFuture#join is enhanced to prevent deadlocks should you use `join()`, `get()`, or `get(long, TimeUnit)` while on the main thread. This means that if you have an intermediate operation which depends on the main thread, you can await its completion even if on the main thread itself:
+
+```java
+CentralisedFuture<?> future;
+future.thenRunSync(() -> { // thenRunSync is not available with CompletableFuture
+ // do operation on main thread
+}).thenRunAsync(() -> {
+ // do async operation
+}).join(); // Calling join() will cause a deadlock when using a plain CompletableFuture
+```
+
+
+
