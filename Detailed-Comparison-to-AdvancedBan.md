@@ -22,11 +22,11 @@ Moreover, LibertyBans only caches what is necessary - mutes. AdvancedBan caches 
 
 ### Synchronous / Asynchronous Constructs
 
-Unlike in popular myth, simply creating a new thread is not cheap. A wise program avoids context switches for small workloads, since the overhead of multithreaded execution would exceed the gains of using multiple cores.
+Unlike in popular myth, threads are not cheap. At present, a thread in Java is a 1-to-1 mapping of an OS thread, which requires significant resources. A wise program avoids context switches for small workloads, since the overhead of multithreaded execution would exceed the gains of using multiple cores.
 
-The AdvancedBan internals and API are synchronously designed. As a result, AdvancedBan necessarily spawns a new threaded task for most operations. This leads to increased context switching and resource consumption. Every Java thread used is paired with an OS thread, which incurs significant overhead.
+The AdvancedBan internals and API are synchronously designed. As a result, AdvancedBan necessarily spawns a new threaded task for most operations. This leads to increased context switching and resource consumption.
 
-LibertyBan's asynchronous design has a few advantages. Threads are created as necessary and in accordance with the workload.
+LibertyBan's asynchronous design has a few advantages. Threads are created as necessary and in accordance with the workload. This is much more lightweight and scalable.
 
 Additionally, it is easier for developers of AdvancedBan to accidentally call a heavy operation on the main thread. Small errors can easily make it into the released JAR. A more robust internal code structure means LibertyBans does not suffer this possibility.
 
