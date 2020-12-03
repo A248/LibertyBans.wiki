@@ -39,3 +39,4 @@ Kick permissions are similar to ban permissions, except that they start with `li
 
 * `libertybans.admin.reload` - /libertybans reload
 * `libertybans.admin.restart` - /libertybans restart
+* `libertybans.admin.debug` - /libertybans debug
