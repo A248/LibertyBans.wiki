@@ -13,7 +13,8 @@
   * If a player has multiple duration permissions, the longest duration is used.
 
 A player must have all the relevant permissions in order to execute or undo a ban. Some examples:
-* `/ban A248 30d Banned!` requires the permissions libertybans.ban.command. If duration permissions are enabled, libertybans.ban.dur.30d or a longer duration permission is required. Using /ipban, libertybans.ban.ip would be additionally required.
+* `/ban A248 30d You are banned` requires the permissions libertybans.ban.command. If duration permissions are enabled, libertybans.ban.dur.30d or a longer duration permission is also required.
+* `/ipban A248 You are banned` requires the permissions libertybans.ban.command and libertybans.ban.ip. If duration permissions are enabled, libertybans.ban.dur.perm is required.
 
 ### Mutes ###
 
