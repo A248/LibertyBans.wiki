@@ -108,7 +108,7 @@ Using MySQL in either plugin is optional. However, in LibertyBans, you also have
 
 ## Platform Support
 
-Both AdvancedBan and LibertyBans support Spigot/Paper and BungeeCord/Waterfall. AdvancedBan does not currently support Velocity, though there is work ongoing to add support.
+Both AdvancedBan and LibertyBans support the same platforms. AdvancedBan had velocity support recently merged (24/01/2021)
 
 # Features
 
