@@ -1,3 +1,9 @@
+### Any Command ###
+
+As a pre-requisite for any command, you must have the permission:
+
+`libertybans.commands`
+
 ### Bans ###
 
 * `libertybans.ban.command` - required as a prerequisite for banning
