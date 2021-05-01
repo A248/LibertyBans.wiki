@@ -1,3 +1,5 @@
+# Fixed in 0.7.4 release
+
 You may see a warning in your console about illegal reflective access:
 
 > WARNING: Illegal reflective access by space.arim.libertybans.bootstrap.LibertyBansLauncher (file:plugins/LibertyBans_0.2.0-SNAPSHOT.jar) to method java.net.URLClassLoader.addURL(java.net.URL)
