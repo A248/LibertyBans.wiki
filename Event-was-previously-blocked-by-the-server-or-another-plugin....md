@@ -1,7 +1,9 @@
 Let's say you see this message in your server console:
 
 ```
-10.05 14:41:56 [Server] ERROR [space.arim.libertybans.core.env.ParallelisedListener]: Critical: Event PlayerChatEvent<some information> was previously blocked by the server or another plugin, but since then, some plugin has uncancelled the blocking. This may lead to bans or mutes not being checked and enforced.
+10.05 14:41:56 [Server] ERROR [space.arim.libertybans.core.env.ParallelisedListener]: Critical: Event PlayerChatEvent<some information> was
+ previously blocked by the server or another plugin, but since then, some plugin has uncancelled the blocking. This may lead to bans or mutes
+ not being checked and enforced.
 ```
 
 This is a helpful message emitted by LibertyBans warning you that you likely have a misbehaving plugin.
