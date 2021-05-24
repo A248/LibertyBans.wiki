@@ -17,7 +17,7 @@ Note that the presence of a version does not necessarily mean that the changes w
 
 ### Database Schema
 
-Database schema changes only matter if one of the following is the case:
+Database schema changes only matter if you are doing one of the following:
 1. Running on a multi-proxy setup
 2. Running a single-proxy setup where LibertyBans is placed on the backend servers
 3. Running an external program which connects to the database, for example a web interface
