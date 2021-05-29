@@ -1,4 +1,4 @@
-All chat messages use color codes. Color codes enable us to make colorful chat messages.
+All chat messages use color codes. Color codes enable colorful chat messages.
 
 ## How To
 
