@@ -74,3 +74,5 @@ java -classpath server.jar:libs/* org.bukkit.craftbukkit.Main
 ```
   * Do NOT use `-jar`!
   * If you are running a proxy, you will need to replace `org.bukkit.craftbukkit.Main` with the main class of your proxy software. For Velocity, that is `com.velocitypowered.proxy.Velocity`. For BungeeCord, that is `net.md_5.bungee.Bootstrap`.
+
+For help, join the discord for support.
