@@ -45,7 +45,7 @@ player-uuid-resolution:
 * If you are running an offline-mode server, and using `MIXED` UUIDs, where some players have cracked UUIDs and some have online UUIDs, LibertyBans cannot perform any UUID lookups. Some punishments *will be skipped* if LibertyBans cannot determine the UUID.
   * You can avoid losing punishments if all the users join the server first, or have joined the server since LibertyBans was installed. If the players have joined the server before, LibertyBans will remember their name and UUID, and so when the import occurs, LibertyBans will know the UUID of these players.
 
-## LiteBans – using PostgreSQL or H2
+## LiteBans – Using PostgreSQL or H2
 
 If you used LiteBans with MySQL or MariaDB, no additional setup is required. LibertyBans includes these drivers.
 
