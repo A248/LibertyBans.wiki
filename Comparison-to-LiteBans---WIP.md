@@ -6,7 +6,7 @@ This comparison will focus on what information is known about LiteBans.
 
 ## API Design
 
-LiteBans's API encourages users to query its database directly. While this makes the API comprehensive, it tightly couples LiteBans' database schema and API users.
+LiteBans's API encourages users to query its database directly. While this makes the API comprehensive, it tightly couples LiteBans' database and API users. If an API user leaks open connections, for example, it will appear that LiteBans is the culprit of the leak.
 
 LibertyBans discourages reliance on the database structure, and instead provides an expansive Java API which attempts to cover the capabilities offered by a punishment plugin. In contrast to LiteBans, simple plugins using the LibertyBans API can call type-safe methods instead of executing SQL with JDBC.
 
@@ -40,6 +40,16 @@ LibertyBans supports Bukkit, Velocity, and BungeeCord.
 
 LiteBans supports Bukkit and BungeeCord but does not provide a Velocity implementation. When using it with Velocity, LiteBans has to be installed on the backend servers.
 
+# Philosophy
+
+## Price and Availability
+
+LibertyBans is free and open-source. Anyone can inspect the source code if they so desire. Anyone can work on it; anyone can contribute and add features or modify it for own use. Users can use the latest version of the source code without having to wait until the next official release.
+
+LiteBans is closed-source. Only the author has access to the source code; only the author can implement new features. The JAR is obfuscated so that it cannot be decompiled into readable source code.
+
+LiteBans is also behind a pay-wall, meaning that users have to pay in order to use it. This also means that prospective users cannot test out the plugin so easily. They have to pay before testing.
+
 # Features
 
 ## Geyser Support
@@ -63,6 +73,12 @@ By the nature of its flexible design, LibertyBans also supports ip-mutes, ip-war
 LibertyBans supports multiple modes of IP address-based punishment, in order to automatically block alt accounts. LiteBans has no similar functionality.
 
 LiteBans has a command to scan for alts. LibertyBans has less of a need for a manual alt-check command, but there is an [open feature request](https://github.com/A248/LibertyBans/issues/34) for it.
+
+## Exempt Permissions
+
+LiteBans supports a feature known as exempt permissions, where a target player cannot be banned if they have a certain permission. Note that on a proxy, permissions checking for offline players depends on LuckPerms, otherwise the feature breaks.
+
+LibertyBans does not provide this feature.
 
 ## Importing
 
