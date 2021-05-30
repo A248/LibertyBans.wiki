@@ -122,7 +122,7 @@ Both AdvancedBan and LibertyBans support the same platforms. AdvancedBan had vel
 
 AdvancedBan has more features. It has punishment layouts and player notes, for example.
 
-LibertyBans takes a more minimalist approach and avoids unnecessary features.
+LibertyBans takes a more minimalist approach and avoids features it deems unnecessary.
 
 ## Core punishment types
 
