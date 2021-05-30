@@ -102,9 +102,11 @@ In general, LibertyBans uses more modern technology, but also has greater requir
 
 LibertyBans requires Java 11 whereas AdvancedBan permits Java 8.
 
-## MySQL Support
+## External database (MariaDB/MySQL)
 
-Using MySQL in either plugin is optional. However, in LibertyBans, you also have to use a modern MySQL or MariaDB version. At least MySQL 5.7 or MariaDB 10.2 is required.
+Using MySQL in either plugin is optional. Both AdvancedBan and LibertyBans use HSQLDB by default.
+
+In LibertyBans, if you choose MariaDB or MySQL, you have to use a modern MySQL or MariaDB version. At least MySQL 5.7 or MariaDB 10.2 is required.
 
 ## Platform Support
 
