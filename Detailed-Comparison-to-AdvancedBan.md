@@ -38,6 +38,12 @@ Parts of AdvancedBan's code are not thread safe. This has lead to many subtle bu
 
 In LibertyBans, there have never been any known synchronisation issues to-date, which is impressive considering how difficult concurrency is to get right. The strongest effort is made to ensure thread safety at every step. Luckily, the database-driven design reduces much of the statefulness of the plugin.
 
+## Timezone usage
+
+AdvancedBan stores the timezone offset as part of the timestamp in the database. This is somewhat clunky, and it requires that users of the AdvancedBan API carefully follow suit with this little-documented behavior.
+
+LibertyBans uses UTC time in the database. When displaying a punishment, it uses the configured timezone.
+
 # Other Details
 
 ## Connection Pooling
@@ -135,6 +141,18 @@ By the nature of its flexible design, LibertyBans also supports ip-mutes, ip-war
 LibertyBans supports multiple modes of IP address-based punishment, in order to automatically block alt accounts. AdvancedBan has no similar functionality.
 
 AdvancedBan has a command to check a player's IP address, but not the ability to scan for alts. LibertyBans has less of a need for a manual alt-check command, but there is an [open feature request](https://github.com/A248/LibertyBans/issues/34) for it.
+
+## Exempt Permissions
+
+AdvancedBan supports a feature known as exempt permissions, where a target player cannot be banned if they have a certain permission. Note that on a proxy, permissions checking for offline players depends on LuckPerms, otherwise the feature breaks.
+
+LibertyBans does not provide this feature.
+
+## Importing
+
+LibertyBans supports importing from AdvancedBan, LiteBans, and vanilla.
+
+AdvancedBan does not provide an importer.
 
 ## Punishment Listing
 
