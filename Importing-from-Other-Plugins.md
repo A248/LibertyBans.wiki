@@ -21,9 +21,9 @@ Importing is not a 1-to-1 process, because storage methods vary across plugins.
 
 | Import source  | UUID Support - Victims | UUID Support - Operators |
 | -------------- | ---------------------- | ------------------------ |
-| LiteBans       |  <img src="https://mpng.subpng.com/20180326/gjw/kisspng-check-mark-logo-villa-check-5ab8d24348ccc2.2265467415220618912982.jpg" alt="Yes" width="30" height="30">  | <img src="https://mpng.subpng.com/20180326/gjw/kisspng-check-mark-logo-villa-check-5ab8d24348ccc2.2265467415220618912982.jpg" alt="Yes" width="30" height="30"> |
-| AdvancedBan    |  <img src="https://mpng.subpng.com/20180326/gjw/kisspng-check-mark-logo-villa-check-5ab8d24348ccc2.2265467415220618912982.jpg" alt="Yes" width="30" height="30">  | <img src="https://mpng.subpng.com/20180314/xoq/kisspng-red-check-mark-clip-art-green-checkmark-5aa8e568c39c26.8922000315210182168012.jpg" alt="No" width="30" height="30">  |
-| Vanilla        |  <img src="https://mpng.subpng.com/20180314/xoq/kisspng-red-check-mark-clip-art-green-checkmark-5aa8e568c39c26.8922000315210182168012.jpg" alt="No" width="30" height="30">   | <img src="https://mpng.subpng.com/20180314/xoq/kisspng-red-check-mark-clip-art-green-checkmark-5aa8e568c39c26.8922000315210182168012.jpg" alt="No" width="30" height="30">  |
+| LiteBans       | <img src="http://clipart-library.com/images_k/green-check-mark-transparent/green-check-mark-transparent-25.png" alt="Yes" width="30" height="30"> | <img src="http://clipart-library.com/images_k/green-check-mark-transparent/green-check-mark-transparent-25.png" alt="Yes" width="30" height="30"> |
+| AdvancedBan    | <img src="http://clipart-library.com/images_k/green-check-mark-transparent/green-check-mark-transparent-25.png" alt="Yes" width="30" height="30"> | <img src="http://clipart-library.com/images_k/red-x-mark-transparent-background/red-x-mark-transparent-background-1.png" alt="No" width="30" height="30"> |
+| Vanilla        | <img src="http://clipart-library.com/images_k/red-x-mark-transparent-background/red-x-mark-transparent-background-1.png" alt="No" width="30" height="30"> | <img src="http://clipart-library.com/images_k/red-x-mark-transparent-background/red-x-mark-transparent-background-1.png" alt="No" width="30" height="30"> |
 
 
 
