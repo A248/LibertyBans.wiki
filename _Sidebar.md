@@ -13,4 +13,6 @@
 * Relations to other software
   * [Importing from other plugins](https://github.com/A248/LibertyBans/wiki/Importing-from-Other-Plugins)
   * [Dealing with misbehaving plugins](https://github.com/A248/LibertyBans/wiki/Event-was-previously-blocked-by-the-server-or-another-plugin...)
-  * [Comparison between LibertyBans and AdvancedBan](https://github.com/A248/LibertyBans/wiki/Detailed-Comparison-to-AdvancedBan)
+* Comparison to Other Plugins
+  * [Comparison to AdvancedBan](https://github.com/A248/LibertyBans/wiki/Detailed-Comparison-to-AdvancedBan)
+  * [Comparison to LiteBans](https://github.com/A248/LibertyBans/wiki/Comparison-to-LiteBans)
