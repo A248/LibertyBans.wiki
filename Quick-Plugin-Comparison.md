@@ -1,7 +1,7 @@
 This is a quick table for comparing between LibertyBans, AdvancedBan, and LiteBans.
 
 **NB: *Tables and graphs do not tell the full picture!*** To really understand what's going on here, read the detailed and explanatory 
-comparisons. You can find these on the sidebar at the left. For each plugin here, there is a detailed comparison between LibertyBans and the plugin.
+comparisons. You can find these on the sidebar at the right. For each plugin here, there is a detailed comparison between LibertyBans and the plugin.
 
 ### Table
 
