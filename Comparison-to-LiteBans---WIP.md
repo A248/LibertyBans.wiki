@@ -22,6 +22,10 @@ Both LiteBans and LibertyBans use modern JDBC drivers, which avoids issues with 
 
 # Requirements
 
+## Java Version Support
+
+LibertyBans requires Java 11 whereas LiteBans permits Java 8.
+
 ## External database
 
 Neither LiteBans nor LibertyBans requires an external database. LibertyBans uses HSQLDB by default, and LiteBans uses H2 by default.
@@ -30,15 +34,55 @@ LibertyBans has support for MariaDB/MySQL. Note that you have to use a modern My
 
 LiteBans supports MariaDB/MySQL and PostgreSQL. It also has support for SQLite, but SQLite usage is discouraged by LiteBans.
 
+## Platform Support
+
+LibertyBans supports Bukkit, Velocity, and BungeeCord.
+
+LiteBans supports Bukkit and BungeeCord but does not provide a Velocity implementation. When using it with Velocity, LiteBans has to be installed on the backend servers.
+
 # Features
 
 ## Geyser Support
 
 LibertyBans has Geyser support (since 30 May 2021), whereas LiteBans does not.
 
+## Core punishment types
+
+Both LibertyBans and LiteBans include bans, ip-bans, mutes, warns, and kicks.
+
+### Player Notes
+
+AdvancedBan supports player notes, whereas LibertyBans does not.
+
+### IP-Mutes, IP-Warns, IP-Kicks
+
+By the nature of its flexible design, LibertyBans also supports ip-mutes, ip-warns, and ip-kicks, even though these are rarely used. It costs nothing to add these extra features.
+
+## Punishment enforcement
+
+LibertyBans supports multiple modes of IP address-based punishment, in order to automatically block alt accounts. LiteBans has no similar functionality.
+
+LiteBans has a command to scan for alts. LibertyBans has less of a need for a manual alt-check command, but there is an [open feature request](https://github.com/A248/LibertyBans/issues/34) for it.
+
+## Importing
+
+LibertyBans supports importing from AdvancedBan, LiteBans, and vanilla.
+
+LiteBans supports importing from AdvancedBan, BanManager v4 and v5, BungeeAdminTools, MaxBans, UltraBans, and vanilla.
+
+LiteBans also allows importing from itself, which LibertyBans does not currently support.
+
+## Server Scopes
+
+LiteBans has full support for punishments scoped to certain servers.
+
+LibertyBans does not implement this feature, although the database structure is already designed for it.
+
 ## Multi-Proxy Support
 
 LibertyBans has passive multi-instance support, which relies on the fact that it performs minimal caching. The mute cache's semantics are configurable, moreover. However, this has limitations, including that an operator on one server cannot punish a user on another, and have that punishment be enforced while that user is online. There is an [open feature request](https://github.com/A248/LibertyBans/issues/44) to improve this.
 
 LiteBans synchronizes punishments across all of its instances. This imposes some overhead, but not much. LiteBans uses SQL-based synchronization. This lets operators punish users on other servers with ease.
+
+
 
