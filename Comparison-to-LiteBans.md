@@ -44,9 +44,9 @@ LiteBans supports Bukkit and BungeeCord but does not provide a Velocity implemen
 
 ## Versioning
 
-LiteBans does not follow semantic versioning, leading to potential instability for developers using its API. Reference: https://www.spigotmc.org/resources/litebans.3715/update?update=341296
+LiteBans does not follow semantic versioning, leading to potential instability for developers using its API. However, at least it has not yet introduced breaking API changes in the same major version, so LiteBans partially follows semver. Reference: https://www.spigotmc.org/resources/litebans.3715/update?update=341296
 
-LibertyBans follows semantic versioning for its API.
+LibertyBans fully follows semantic versioning for its API.
 
 ## Price and Availability
 
