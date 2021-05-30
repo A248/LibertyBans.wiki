@@ -50,7 +50,7 @@ LibertyBans uses HikariCP and takes advantage of it.
 
 AdvancedBan, like other ban plugins, uses VARCHAR columns for storing UUIDs and IP addresses. This is equivalent to storing the string representation of UUIDs and IP addresses.
 
-LibertyBans uses BINARY column types in order to reduce storage space. This means only the necessary bytes of the UUIDs and IP addresses are stored. The actual difference is minimal, but this is a matter of perfection. LibertyBans believes in fine-tuning even minor details.
+LibertyBans uses BINARY column types in order to reduce storage space. This means only the necessary bytes of the UUIDs and IP addresses are stored. The actual difference is small, but not negligible.
 
 ## Database Drivers
 
