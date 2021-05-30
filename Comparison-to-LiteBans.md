@@ -42,6 +42,12 @@ LiteBans supports Bukkit and BungeeCord but does not provide a Velocity implemen
 
 # Philosophy
 
+## Versioning
+
+LiteBans does not follow semantic versioning, leading to potential instability for developers using its API. Reference: https://www.spigotmc.org/resources/litebans.3715/update?update=341296
+
+LibertyBans follows semantic versioning for its API.
+
 ## Price and Availability
 
 LibertyBans is free and open-source. Anyone can inspect the source code if they so desire. Anyone can work on it; anyone can contribute and add features or modify it for own use. Users can use the latest version of the source code without having to wait until the next official release.
