@@ -16,3 +16,4 @@
 * Comparison to Other Plugins
   * [Comparison to AdvancedBan](https://github.com/A248/LibertyBans/wiki/Detailed-Comparison-to-AdvancedBan)
   * [Comparison to LiteBans](https://github.com/A248/LibertyBans/wiki/Comparison-to-LiteBans)
+  * [Quick Plugin Comparison](https://github.com/A248/LibertyBans/wiki/Quick-Plugin-Comparison)
