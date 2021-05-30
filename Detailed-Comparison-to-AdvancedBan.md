@@ -110,7 +110,7 @@ In LibertyBans, if you choose MariaDB or MySQL, you have to use a modern MySQL o
 
 ## Platform Support
 
-Both AdvancedBan and LibertyBans support the same platforms. AdvancedBan had velocity support recently merged (24/01/2021)
+Both AdvancedBan and LibertyBans support the same platforms. AdvancedBan had velocity support recently merged (24 January 2021)
 
 # Features
 
@@ -134,7 +134,7 @@ By the nature of its flexible design, LibertyBans also supports ip-mutes, ip-war
 
 LibertyBans supports multiple modes of IP address-based punishment, in order to automatically block alt accounts. AdvancedBan has no similar functionality.
 
-AdvancedBan has a command to check a player's IP address, but not the ability to automatically scan for alts. LibertyBans has no need for a manual alt-check command (because of the IP address modes mentioned before).
+AdvancedBan has a command to check a player's IP address, but not the ability to automatically scan for alts. LibertyBans has less of a need for a manual alt-check command, but there is an [open feature request](https://github.com/A248/LibertyBans/issues/34) for it.
 
 ## Punishment Listing
 
