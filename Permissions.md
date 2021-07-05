@@ -15,8 +15,9 @@ As a pre-requisite for any command, you must have the permission:
 
 * *If duration permissions are enabled:* `libertybans.ban.dur.<timespan>` is needed to ban players for an amount of time.
   * Use _libertybans.ban.dur.perm_ for permanent duration.
-  * The timespan follows the same format as for commands. `arimbans.ban.dur.6d` grants permission to ban for six days at most.
+  * The timespan follows the same format as for commands. `libertybans.ban.dur.6d` grants permission to ban for six days at most.
   * If a player has multiple duration permissions, the longest duration is used.
+  * Note: On LibertyBans 0.7.6 and earlier, a bug existed which changed the duration permission format to `libertybans.dur.ban.<timespan>` ('dur' and 'ban' are swapped). This permission format is still supported for compatibility reasons. It will be removed in 1.0.0.
 
 A player must have all the relevant permissions in order to execute or undo a ban. Some examples:
 * `/ban A248 30d You are banned` requires the permissions libertybans.ban.command. If duration permissions are enabled, libertybans.ban.dur.30d or a longer duration permission is also required.
