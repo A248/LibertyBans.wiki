@@ -27,7 +27,7 @@ Assuming no external programs are connected to the database, single servers and 
 | Change | Versioning Change | Description |
 | ------ | ----------------- | ----------- |
 | Breaking database schema              | Major | Past versions of LibertyBans will not be able to read or use the new schema            |
-| Compatible database schema change     | Minor | **The last minor release** of LibertyBans will be able to read and use the new schema. Previous minor releases of LibertyBans *may NOT* be able to read or use the new schema. For example, this means you can upgrade from 1.2.x to 1.3.x safely, but you *cannot* upgrade from 1.1.x to 1.3.x. |
+| Compatible database schema change     | Minor | **The last minor release** of LibertyBans will be able to read and use the new schema. Previous minor releases of LibertyBans *may NOT* be able to read or use the new schema. For example, this means you can upgrade from 1.2.x to 1.3.x safely, but you *cannot* upgrade from 1.1.x to 1.3.x. You cannot safely have versions 1.1.x and 1.3.x co-existing at the same time. |
 
 ### Server-side Usage
 | Change | Versioning Change | Examples |
