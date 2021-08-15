@@ -72,13 +72,13 @@ By the nature of its flexible design, LibertyBans also supports ip-mutes, ip-war
 
 ## Punishment enforcement
 
-LibertyBans supports multiple modes of IP address-based punishment, in order to automatically block alt accounts. LiteBans has no similar functionality.
+Both LibertyBans and LiteBans have a command to check for alts as well as an automatic notification when a suspected player joins.
 
-LiteBans has a command to scan for alts. LibertyBans has less of a need for a manual alt-check command, but there is an [open feature request](https://github.com/A248/LibertyBans/issues/34) for it.
+LibertyBans further supports multiple modes of IP address-based punishment, in order to automatically block alt accounts.
 
 ## Exempt Permissions
 
-LiteBans supports a feature known as exempt permissions, where a target player cannot be banned if they have a certain permission. Note that on a proxy, permissions checking for offline players depends on LuckPerms, otherwise the feature breaks.
+LiteBans supports the feature known as exempt permissions, where a target player cannot be banned if they have a certain permission.
 
 LibertyBans does not provide this feature.
 
@@ -94,13 +94,13 @@ LiteBans also allows importing from itself, which LibertyBans does not currently
 
 LiteBans has full support for punishments scoped to certain servers.
 
-LibertyBans does not implement this feature, although the database structure is already designed for it.
+LibertyBans does not implement this feature.
 
 ## Multi-Proxy Support
 
-LibertyBans has passive multi-instance support, which relies on the fact that it performs minimal caching. The mute cache's semantics are configurable, moreover. However, this has limitations, including that an operator on one server cannot punish a user on another, and have that punishment be enforced while that user is online. There is an [open feature request](https://github.com/A248/LibertyBans/issues/44) to improve this.
+LibertyBans has passive multi-instance support, which relies on the fact that it performs minimal caching.This has limitations, including that an operator on one server cannot punish a user on another, and have that punishment be enforced while that user is online. There is an [open feature request](https://github.com/A248/LibertyBans/issues/44) to improve this.
 
-LiteBans synchronizes punishments across all of its instances. This imposes some overhead, but not much. LiteBans uses SQL-based synchronization. This lets operators punish users on other servers with ease.
+LiteBans synchronizes punishments across all of its instances, using SQL-based synchronization. This lets operators punish users on other servers with ease.
 
 
 
