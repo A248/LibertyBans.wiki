@@ -66,10 +66,6 @@ LibertyBans has Geyser support (since 30 May 2021), whereas LiteBans does not.
 
 Both LibertyBans and LiteBans include bans, ip-bans, mutes, warns, and kicks.
 
-### Player Notes
-
-AdvancedBan supports player notes, whereas LibertyBans does not.
-
 ### IP-Mutes, IP-Warns, IP-Kicks
 
 By the nature of its flexible design, LibertyBans also supports ip-mutes, ip-warns, and ip-kicks, even though these are rarely used. It costs nothing to add these extra features.
