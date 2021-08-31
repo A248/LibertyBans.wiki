@@ -88,7 +88,7 @@ Building on the previous example, here's what that might look like.
 
 ### Getting Punishments
 
-There is a comprehensive punishment selection API which allows you to retrieve punishments with certain details. For example, to get all mutes issued nu a specific staff member:
+There is a comprehensive punishment selection API which allows you to retrieve punishments with certain details. For example, to get all mutes issued by a specific staff member:
 
 ```java
 	public ReactionStage<Set<Punishment>> getMutesFrom(UUID staffMemberUuid) {
