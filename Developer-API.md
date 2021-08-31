@@ -92,9 +92,9 @@ There is a comprehensive punishment selection API which allows you to retrieve p
 
 ```java
 	public ReactionStage<Set<Punishment>> getMutesFrom(UUID staffMemberUuid) {
-		PunishmentSelector selector = libertyBans.getSelector();
-		
-		return selector.selectionBuilder().operator(PlayerOperator.of(staffMemberUuid)).type(PunishmentType.MUTE)
+		return libertyBans.getSelector().selectionBuilder()
+				.type(PunishmentType.MUTE)
+				.operator(PlayerOperator.of(staffMemberUuid))
 				.build().getAllSpecificPunishments();
 	}
 ```
