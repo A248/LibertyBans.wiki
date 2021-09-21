@@ -46,14 +46,20 @@ The javadocs are attached to the artifact and your IDE should be able to downloa
 The first step to use the API is to get the instance of LibertyBans installed. This should be done once, such as when your plugin starts. Then, when access to the API is required, the instance you previously acquired should be passed.
 
 ```java
-public class YourClass {
+public class WikiExamples {
 
-	private final LibertyBans libertyBans = findLibertyBansInstance();
+	private final Omnibus omnibus;
+	private final LibertyBans libertyBans;
+
+	public WikiExamples(Omnibus omnibus, LibertyBans libertyBans) {
+		this.omnibus = omnibus;
+		this.libertyBans = libertyBans;
+	}
 	
-	private static LibertyBans findLibertyBansInstance() {
-		 Omnibus omnibus = OmnibusProvider.getOmnibus();
-		 LibertyBans instance = omnibus.getRegistry().getProvider(LibertyBans.class).orElseThrow();
-		 return instance;
+	public static WikiExamples create() {
+		Omnibus omnibus = OmnibusProvider.getOmnibus();
+		LibertyBans libertyBans = omnibus.getRegistry().getProvider(LibertyBans.class).orElseThrow();
+		return new WikiExamples(omnibus, libertyBans);
 	}
 	
 }
@@ -121,6 +127,23 @@ If you don't have a punishment instance on hand, you can use the `PunishmentRevo
 	}
 ```
 
+### Listening to Events
+
+Suppose you want to run code when a player is punished. Here's how you'd do that using `PunishEvent`:
+
+```java
+	public void listenToPunishEvent() {
+		EventConsumer<PunishEvent> listener = new EventConsumer<>() {
+			@Override
+			public void accept(PunishEvent event) {
+				logger.info("Listening to punish event {}", event);
+			}
+		};
+		omnibus.getEventBus().registerListener(PunishEvent.class, ListenerPriorities.NORMAL, listener);
+	}
+```
+
+The full list of events is in the javadoc.
 
 ### ReactionStage
 
