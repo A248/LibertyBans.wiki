@@ -10,8 +10,12 @@ As a pre-requisite for any command, you must have the permission:
 * `libertybans.ban.ip` - required for banning _IPs_
 * `libertybans.ban.undo` - required as a prerequisite for unbanning
 * `libertybans.ban.undoip` - required for unbanning _IPs_
+* `libertybans.ban.silent` - use the silent feature for bans (e.g. `ban -s`)
+* `libertybans.ban.silentundo` - use the silent feature for unbans (e.g. `unban -s`)
 * `libertybans.ban.notify` - receive notifications for bans
 * `libertybans.ban.unnotify` - receive notifications for unbans
+* `libertybans.ban.notifysilent` - receive notifications for all bans, even those executed with "-s"
+* `libertybans.ban.unnotifysilent` - receive notifications for all unbans, even those executed with "-s"
 
 * *If duration permissions are enabled:* `libertybans.ban.dur.<timespan>` is needed to ban players for an amount of time.
   * Use _libertybans.ban.dur.perm_ for permanent duration.
