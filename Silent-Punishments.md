@@ -19,7 +19,8 @@ As shown in these examples, `-s` can come anywhere before the punishment reason.
 
 ## Controlling the Silent Feature
 
-* Only players with the `libertybans.ban.silent` permission (or equivalent for other punishment types) can use the silent feature.
-* Staff members with the permission `libertybans.ban.notifysilent` or `libertybans.ban.unnotifysilent` (or equivalent for other punishment types) will always see notification messages, regardless of whether `-s` was used.
+* Only players with the permission `libertybans.<type>.silent` or `libertybans.<type>.silentundo` can use the silent feature.
+* Staff members with the permission `libertybans.<type>.notifysilent` or `libertybans.<type>.unnotifysilent` will always see notification messages, regardless of whether `-s` was used.
+where `<type>` is the punishment type like 'ban' or 'mute'
 
 See the [Permissions](https://github.com/A248/LibertyBans/wiki/Permissions) page for more information.
