@@ -30,7 +30,7 @@ LibertyBans requires Java 11 whereas LiteBans permits Java 8.
 
 Neither LiteBans nor LibertyBans requires an external database. LibertyBans uses HSQLDB by default, and LiteBans uses H2 by default.
 
-LibertyBans has support for MariaDB/MySQL. Note that you have to use a modern MySQL or MariaDB version. At least MySQL 5.7 or MariaDB 10.2 is required.
+LibertyBans has support for MariaDB/MySQL. Note that you have to use a modern MySQL or MariaDB version. At least MySQL 8.0 or MariaDB 10.3 is required.
 
 LiteBans supports MariaDB/MySQL and PostgreSQL. It also has support for SQLite, but SQLite usage is discouraged by LiteBans.
 
