@@ -5,7 +5,7 @@
   * [Permissions](https://github.com/A248/LibertyBans/wiki/Permissions)
   * [JSON Messages](https://github.com/A248/LibertyBans/wiki/JSON-Messages)
   * [Hex Colors](https://github.com/A248/LibertyBans/wiki/Color-Codes)
-  * [Lenient, Normal, and Strict punishment enforcement](https://github.com/A248/LibertyBans/wiki/Punishment-Enforcement---Lenient,-Normal,-and-Strict-settings)
+  * [Lenient, Normal, and Strict punishment enforcement](https://github.com/A248/LibertyBans/wiki/Punishment-Enforcement:-Lenient,-Normal,-and-Strict-settings)
   * [Silent Punishments](https://github.com/A248/LibertyBans/wiki/Silent-Punishments)
 * Advanced Topics / For Developers
   * [Versioning and Support Policy](https://github.com/A248/LibertyBans/wiki/Versioning-and-Support-Policies)
