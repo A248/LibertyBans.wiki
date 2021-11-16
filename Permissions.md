@@ -47,10 +47,12 @@ Kick permissions are similar to ban permissions, except that they start with `li
 * `libertybans.list.warns` - /warns
 * `libertybans.list.blame` - /blame
 
-## Alt-Checking
+## Alt Management
 
 * `libertybans.alts.command` - /alts command
 * `libertybans.alts.autoshow` - see a report when a player joins on a detected alt account
+* `libertybans.alts.accounthistory.list` - /accounthistory list
+* `libertybans.alts.accounthistory.delete` - /accounthistory delete
 
 ## Everything Else
 
