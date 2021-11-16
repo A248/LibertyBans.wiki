@@ -30,3 +30,25 @@ Examples:
 * 8d -> 8 days
 * 1mo -> 1 month
 * 1m -> 1 minute
+
+### Targets
+
+It is possible to ban players using their name or IP address.
+
+* If you specify a name, LibertyBans bans by UUID, so name changes do not allow players to become unbanned.
+* If you specify an IP address, LibertyBans bans by IP address, which bans all players using that IP address (See also [Punishment Enforcement](https://github.com/A248/LibertyBans/wiki/Punishment-Enforcement:-Lenient,-Normal,-and-Strict-settings)).
+
+Banning examples:
+
+* `/ban DeviousPlayer` - bans DeviousPlayer.
+* `/ban 192.110.162.103` - bans the IP address 192.110.162.103.
+* `/ipban 192.110.162.103` bans the IP address 192.110.162.103. Same as `/ban 192.110.162.103`
+* `/ipban DeviousPlayer` - bans the IP address of DeviousPlayer.
+
+Unbanning examples:
+
+* `/unban SaintlyPlayer` - Unbans SaintlyPlayer.
+* `/unban 192.222.222.222` - Unbans the IP address 192.110.162.103.
+* `/unbanip 192.222.222.222` Unbans the IP address 192.110.162.103. Same as `/unban 192.110.162.103`
+* `/unbanip SaintlyPlayer` - Unbans the IP address of SaintlyPlayer.
+
