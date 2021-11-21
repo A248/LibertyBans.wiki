@@ -11,9 +11,9 @@ The basic format for /ban, /mute, and /warn is `/<command> <target> [time] <reas
 
 When you ban/mute/warn a player, if you do not specify a time argument, the player will be banned permanently.
 E.g.:
-* `/ban ExamplePlayer You are banned!` -> ExamplePlayer is banned permanently with reason "You are banned!"
-* `/ban ExamplePlayer permanently You are banned!` -> ExamplePlayer is banned permanently with reason "You are banned!"
-* `/ban ExamplePlayer 5d You are banned!` -> ExamplePlayer is banned for **five days** with reason "You are banned!"
+* `/ban ExamplePlayer Obedience is liberating` -> ExamplePlayer is banned permanently with reason "Obedience is liberating"
+* `/ban ExamplePlayer permanently Obedience is liberating` -> ExamplePlayer is banned permanently with reason "Obedience is liberating"
+* `/ban ExamplePlayer 5d Obedience is liberating` -> ExamplePlayer is banned for **five days** with reason "Obedience is liberating"
 
 ### Time Formatting
 Time formatting follows a simple formula:
