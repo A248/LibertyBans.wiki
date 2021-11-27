@@ -4,4 +4,5 @@ If you are interested in a guide for upgrading to LibertyBans 0.8.x to 1.0.0, wh
 
 ## Breaking Changes
 
+* MariaDB 10.2 and MySQL 5.7 are no longer supported.
 * The `playerOrAddress` option in the messages.yml is now `player-or-address`
