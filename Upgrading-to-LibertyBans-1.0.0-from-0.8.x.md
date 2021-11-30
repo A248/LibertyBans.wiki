@@ -6,6 +6,21 @@ The upgrade should be mostly seamless and core functionality will work out of th
 
 To start with, you should be on LibertyBans 0.8.2 before you upgrade to 1.0.0.
 
+## Changes to permissions
+
+Permissions for enacting punishments (banning, muting, warning, kicking) and undoing punishments (unbanning, unmuting, un-warning) follow a more logical pattern, as described on the wiki page: https://github.com/A248/LibertyBans/wiki/Permissions
+
+The difference in permissions between 0.8.x and 1.0.0 is more than a simple rename.
+  * In 0.8.x, creating an IP-ban requires the permission to IP-ban as well as the permission to ban normally. In 1.0.0, creating an IP-ban only requires the permission to IP-ban.
+  * An additional duration permission format was supported on LibertyBans 0.8.x, for backwards compatibility reasons: `libertybans.dur.ban.<timespan>` ('dur' and 'ban' are swapped). Compatibility with this format is removed in 1.0.0; the correct format is `libertybans.ban.dur.<timespan>`.
+
+## Changes to the messages.yml
+
+Some options in the messages.yml configuration have been renamed. To migrate your messages.yml easily, I suggest following this example (sourced from the Russian translation of LibertyBans): 
+
+* The `playerOrAddress` option is renamed to `player-or-address`.
+* `additions.<type>.permission.command` is now `additions.<type>.permission.uuid`. Similarly, `removals.<type>.permission.command` is now `removals.<type>.permission.uuid`.
+
 ## Databases - MariaDB and MySQL
 
 If you use MariaDB or MySQL, you may need to upgrade your database server:
@@ -24,16 +39,4 @@ LibertyBans 0.8.2 can co-exist with LibertyBans 1.0.0 on the same database. Befo
 If you forgot to enable `version1-compatibility-mode`, the upgrade will still work, as long as you do not restart the 0.8.2 LibertyBans instances. If you restart a 0.8.2 LibertyBans instance which does not have `version1-compatibility-mode` enabled, the instance will fail to start.
 
 After you upgrade to 1.0.0, it is safe to remove `version1-compatibility-mode` since this option does not exist in 1.0.0
-
-## Changes to the messages.yml
-
-The `playerOrAddress` option has been changed to `player-or-address`. Renaming the config option is sufficient to enable an easy upgrade.
-
-## Changes to permissions
-
-Permissions for enacting punishments (banning, muting, warning, kicking) and undoing punishments (unbanning, unmuting, un-warning) follow a more logical pattern, as described on the wiki page: https://github.com/A248/LibertyBans/wiki/Permissions
-
-The difference in permissions between 0.8.x and 1.0.0 is more than a simple rename.
-  * In 0.8.x, creating an IP-ban requires the permission to IP-ban as well as the permission to ban normally. In 1.0.0, creating an IP-ban only requires the permission to IP-ban.
-  * For backwards compatibility reasons, an additional duration permission format was supported on LibertyBans 0.8.x: `libertybans.dur.ban.<timespan>` ('dur' and 'ban' are swapped). This format is removed in 1.0.0; the correct format is `libertybans.ban.dur.<timespan>`.
 
