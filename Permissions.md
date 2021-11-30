@@ -1,4 +1,4 @@
-This page starts with LibertyBans 1.0. For LibertyBans 0.8.x, please scroll down!
+This page starts with LibertyBans 1.0. For LibertyBans 0.8.x, please scroll down.
 
 # LibertyBans 1.0
 
