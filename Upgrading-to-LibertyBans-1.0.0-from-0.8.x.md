@@ -29,3 +29,11 @@ After you upgrade to 1.0.0, it is safe to remove `version1-compatibility-mode` s
 
 The `playerOrAddress` option has been changed to `player-or-address`. Renaming the config option is sufficient to enable an easy upgrade.
 
+## Changes to permissions
+
+Permissions for enacting punishments (banning, muting, warning, kicking) and undoing punishments (unbanning, unmuting, un-warning) follow a more logical pattern, as described on the wiki page: https://github.com/A248/LibertyBans/wiki/Permissions
+
+The difference in permissions between 0.8.x and 1.0.0 is more than a simple rename.
+  * In 0.8.x, creating an IP-ban requires the permission to IP-ban as well as the permission to ban normally. In 1.0.0, creating an IP-ban only requires the permission to IP-ban.
+  * For backwards compatibility reasons, an additional duration permission format was supported on LibertyBans 0.8.x: `libertybans.dur.ban.<timespan>` ('dur' and 'ban' are swapped). This format is removed in 1.0.0; the correct format is `libertybans.ban.dur.<timespan>`.
+
