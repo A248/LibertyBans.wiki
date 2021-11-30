@@ -15,13 +15,13 @@ As a pre-requisite for any command, you must have the permission:
 * `libertybans.ban.do.target.both` - ban player and IP address in the same punishment
 * `libertybans.ban.do.silent` - use the silent feature for bans (e.g. `ban -s`)
 * `libertybans.ban.do.notify` - receive notifications for bans
-* `libertybans.ban.do.notifysilent` - receive notifications for all bans, even those executed with "-s"
+* `libertybans.ban.do.notifysilent` - receive notifications for bans executed with "-s"
 * `libertybans.ban.undo.target.uuid` - unban players
 * `libertybans.ban.undo.target.ip` - unban IP addresses
 * `libertybans.ban.undo.target.both` - unban a player and IP address from the same punishment
 * `libertybans.ban.undo.silent` - use the silent feature for unbans (e.g. `unban -s`)
 * `libertybans.ban.undo.notify` - receive notifications for unbans
-* `libertybans.ban.undo.notifysilent` - receive notifications for all unbans, even those executed with "-s"
+* `libertybans.ban.undo.notifysilent` - receive notifications for unbans executed with "-s"
 
 * *If duration permissions are enabled:* `libertybans.ban.dur.<timespan>` is needed to ban players for an amount of time.
   * Use _libertybans.ban.dur.perm_ for permanent duration.
