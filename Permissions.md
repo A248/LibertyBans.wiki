@@ -1,3 +1,7 @@
+This page starts with LibertyBans 1.0. For LibertyBans 0.8.x, please scroll down!
+
+# LibertyBans 1.0
+
 ### Any Command ###
 
 As a pre-requisite for any command, you must have the permission:
@@ -6,26 +10,23 @@ As a pre-requisite for any command, you must have the permission:
 
 ### Bans ###
 
-* `libertybans.ban.command` - required as a prerequisite for banning
-* `libertybans.ban.ip` - required for banning _IPs_
-* `libertybans.ban.undo` - required as a prerequisite for unbanning
-* `libertybans.ban.undoip` - required for unbanning _IPs_
-* `libertybans.ban.silent` - use the silent feature for bans (e.g. `ban -s`)
-* `libertybans.ban.silentundo` - use the silent feature for unbans (e.g. `unban -s`)
-* `libertybans.ban.notify` - receive notifications for bans
-* `libertybans.ban.unnotify` - receive notifications for unbans
-* `libertybans.ban.notifysilent` - receive notifications for all bans, even those executed with "-s"
-* `libertybans.ban.unnotifysilent` - receive notifications for all unbans, even those executed with "-s"
+* `libertybans.ban.do.target.uuid` - ban players
+* `libertybans.ban.do.target.ip` - ban IP addresses
+* `libertybans.ban.do.target.both` - ban player and IP address in the same punishment
+* `libertybans.ban.do.silent` - use the silent feature for bans (e.g. `ban -s`)
+* `libertybans.ban.do.notify` - receive notifications for bans
+* `libertybans.ban.do.notifysilent` - receive notifications for all bans, even those executed with "-s"
+* `libertybans.ban.undo.target.uuid` - unban players
+* `libertybans.ban.undo.target.ip` - unban IP addresses
+* `libertybans.ban.undo.target.both` - unban a player and IP address from the same punishment
+* `libertybans.ban.undo.silent` - use the silent feature for unbans (e.g. `unban -s`)
+* `libertybans.ban.undo.notify` - receive notifications for unbans
+* `libertybans.ban.undo.notifysilent` - receive notifications for all unbans, even those executed with "-s"
 
 * *If duration permissions are enabled:* `libertybans.ban.dur.<timespan>` is needed to ban players for an amount of time.
   * Use _libertybans.ban.dur.perm_ for permanent duration.
   * The timespan follows the same format as for commands. `libertybans.ban.dur.6d` grants permission to ban for six days at most.
   * If a player has multiple duration permissions, the longest duration is used.
-  * Note: On LibertyBans 0.7.6 and earlier, a bug existed which changed the duration permission format to `libertybans.dur.ban.<timespan>` ('dur' and 'ban' are swapped). This permission format is still supported for compatibility reasons. It will be removed in 1.0.0.
-
-A player must have all the relevant permissions in order to execute or undo a ban. Some examples:
-* `/ban A248 30d You are banned` requires the permissions libertybans.ban.command. If duration permissions are enabled, libertybans.ban.dur.30d or a longer duration permission is also required.
-* `/ipban A248 You are banned` requires the permissions libertybans.ban.command and libertybans.ban.ip. If duration permissions are enabled, libertybans.ban.dur.perm is required.
 
 ### Mutes ###
 
@@ -37,7 +38,9 @@ Warn permissions are similar to ban permissions, except that they start with `li
 
 ### Kicks ###
 
-Kick permissions are similar to ban permissions, except that they start with `libertybans.kick` instead. Also, there are no duration permissions for kicks.
+Kick permissions are similar to ban permissions, except that they start with `libertybans.kick` instead.
+
+For obvious reasons, there are no duration permissions for kicks; moreover there is no "undo" for kicks.
 
 ## Lists
 
@@ -60,3 +63,24 @@ Kick permissions are similar to ban permissions, except that they start with `li
 * `libertybans.admin.restart` - /libertybans restart
 * `libertybans.admin.debug` - /libertybans debug
 * `libertybans.admin.import` - /libertybans import
+
+# LibertyBans 0.8.x
+
+In 0.8.x, the permissions for bans, mutes, warns, and kicks follow this scheme:
+
+* `libertybans.ban.command` - required as a prerequisite for banning
+* `libertybans.ban.ip` - required for banning _IPs_
+* `libertybans.ban.undo` - required as a prerequisite for unbanning
+* `libertybans.ban.undoip` - required for unbanning _IPs_
+* `libertybans.ban.silent` - use the silent feature for bans (e.g. `ban -s`)
+* `libertybans.ban.silentundo` - use the silent feature for unbans (e.g. `unban -s`)
+* `libertybans.ban.notify` - receive notifications for bans
+* `libertybans.ban.unnotify` - receive notifications for unbans
+* `libertybans.ban.notifysilent` - receive notifications for all bans, even those executed with "-s"
+* `libertybans.ban.unnotifysilent` - receive notifications for all unbans, even those executed with "-s"
+
+Replace `ban` with `mute`, `warn`, or `kick` for permissions relevant to other punishment types.
+
+Duration permissions are the same as in 1.0.0.
+
+See also [the migration guide to update to LibertyBans 1.0.0](https://github.com/A248/LibertyBans/wiki/Upgrading-to-LibertyBans-1.0.0-from-0.8.x)
