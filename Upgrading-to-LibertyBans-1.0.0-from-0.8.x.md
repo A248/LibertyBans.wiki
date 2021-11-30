@@ -20,6 +20,7 @@ Some options in the messages.yml configuration have been renamed. To migrate you
 
 * The `playerOrAddress` option is renamed to `player-or-address`.
 * `additions.<type>.permission.command` is now `additions.<type>.permission.uuid`. Similarly, `removals.<type>.permission.command` is now `removals.<type>.permission.uuid`.
+* `banList` is now `ban-list` and `muteList` now `mute-list`.
 
 ## Databases - MariaDB and MySQL
 
