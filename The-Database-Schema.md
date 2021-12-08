@@ -79,3 +79,10 @@ The views are perfect for when you need easily displayable information.
 ### Finding player names for UUIDs
 
 Use the `latest_names` view to look up the most recent known name for a UUID.
+
+## Other Information
+
+### Notes on implementation details
+
+* TINYINT and UUID data types cannot be used because they are non-standard.
+* Index names need to be unique at the database level, due to [PostgreSQL](https://stackoverflow.com/questions/27306539/at-what-level-do-postgres-index-names-need-to-be-unique)
