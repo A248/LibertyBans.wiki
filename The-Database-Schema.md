@@ -2,7 +2,7 @@ If you are implementing a web frontend for the LibertyBans database, or otherwis
 
 Terminology: Throughout this page the adjective terms "standard-compatible", "SQL standard", and "standard" are used to refer to SQL syntax, features, or behavior which is in accordance with the ANSI SQL standard.
 
-Notice: This page documents the schema of LibertyBans 1.0.0. The schema for 0.8.x is similar, but more minimal, and some of the information here does not apply.
+Notice: This page documents the schema of LibertyBans 1.0.0. The schema for 0.8.x is similar, but more minimal, and somewhat less normalized: some of the information here does not apply.
 
 ## Requirements
 
@@ -42,17 +42,27 @@ Details about certain tables and their columns are described here. Some columns 
 
 Although MariaDB and PostgreSQL support dialect-specific forms of creating comments on columns, LibertyBans does not use non-standard commenting features. Instead, the meanings of these columns are documented here.
 
-* For the table `libertybans_punishments`:
-  * `id` - When inserting into this column, values should be retrieved from the sequence `libertybans_punishments_ids`
+* For the table `libertybans_punishments`, notable columns:
+  * `id` - When inserting into this column, values should be retrieved from the sequence `libertybans_punishment_ids`
   * `type` - The punishment type. 0 for bans, 1 for mutes, 2 for warns, 3 for kicks.
   * `start` - a unix timestamp, in seconds, of when the punishment was created
   * `end` - a unix timestamp, in seconds, of when the punishment will end
-* For tables like `libertybans_<type>` (where the type is 'bans', 'mutes', 'warns', or 'kicks'):
-  * `victim` and `victim_extra` - The meaning of these columns is dependent on the value of the `victim_type` column. Together, they comprise the data representing a victim. They are either UUIDs or IP addresses.
-  * `victim_type` - the kind of victim which is punished. Possible values and their meanings:
-    * `0` - a UUID. `victim` will be a binary UUID. Corresponds to `VictimType.PLAYER` from the Java API.
-    * `1` - an IP address. `victim` will be a binary IP address. Corresponds to `VictimType.ADDRESS` from the Java API.
-    * `2` - a composite UUID and IP address combination. `victim` will be a binary UUID and `victim_extra` will be a binary IP address. Corresponds to `VictimType.COMPOSITE` from the Java API.
+* For tables of the form `libertybans_<type>` (the type is 'bans', 'mutes', 'warns', or 'history'):
+  * The tables bans, mutes, and warns store active punishments for their respective punishment types.
+  * The history table stores all punishments, active and inactive. It is also the only place where kicks are located, since kicks are never active.
+  * Columns:
+    * `id` - foreign key pointing to the punishment id in `libertybans_punishments`
+    * `victim` - foreign key pointing to the victim id in `libertybans_victims`
+  * Constraints: For the bans and mutes tables, the victim must be unique. The reason is that there can only be one active ban or active mute for any particular victim.
+* For the table `libertybans_victims`:
+  * The data in this table is used by the tables storing punishments.
+  * Columns:
+    * `id` - When inserting into this column, values should be retrieved from the sequence `libertybans_victim_ids`
+    * `data` and `data_extra` - The meaning of these columns is dependent on the value of the `type` column. Together, they comprise the data representing a victim. They are either UUIDs or IP addresses.
+    * `type` - the kind of victim which is punished. Possible values and their meanings:
+      * `0` - a UUID. `data` will be a binary UUID. Corresponds to `VictimType.PLAYER` from the Java API.
+      * `1` - an IP address. `data` will be a binary IP address. Corresponds to `VictimType.ADDRESS` from the Java API.
+      * `2` - a composite UUID and IP address combination. `data` will be a binary UUID and `data_extra` will be a binary IP address. Corresponds to `VictimType.COMPOSITE` from the Java API.
 * For the tables `libertybans_names` and `libertybans_addresses`:
   * `updated` - a unix timestamps, in seconds, of when the record was created or last updated. In other words, this tells you how up-to-date the entry is.
 
