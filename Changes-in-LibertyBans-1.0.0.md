@@ -14,4 +14,4 @@ If you are interested in a guide for upgrading to LibertyBans 0.8.x to 1.0.0, wh
 * Integration tests now start instances of PostgreSQL in addition to MariaDB.
 * Flyway is updated to 8.x
 * The event scheduler feature for MySQL/MariaDB has been removed. Its marginal benefit does not justify the maintenance cost.
-
+* Added accepted value 'MYSQL' for `rdms-vendor` and require MySQL to be distinguished from MariaDB.
