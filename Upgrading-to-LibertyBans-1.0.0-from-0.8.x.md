@@ -24,6 +24,8 @@ Some options in the messages.yml configuration have been renamed. To migrate you
 
 ## Databases - MariaDB and MySQL
 
+### Version Requirements
+
 If you use MariaDB or MySQL, you may need to upgrade your database server:
 * If you use MariaDB, at least MariaDB 10.3 is required. MariaDB 10.6 (the latest) is recommended.
 * If you use MySQL, at least MySQL 8.0 is required. MySQL 8.0 is the latest version.
@@ -32,6 +34,13 @@ From LibertyBans 0.8.1 onward, older database versions are detected and a warnin
   * If you are on an older database version, you should have seen this warning. Nonetheless you ought to check your server console in the case you missed it.
 
 Please keep in mind that other plugins, either on account of software age or inadequacy, may be incompatible with newer database versions. It is your responsibility to ensure compatibility.
+
+### Distinction between MariaDB and MySQL
+
+It is now necessary to distinguish between MariaDB and MySQL when configuring the sql.yml:
+
+* If you use MySQL, change `rdms-vendor` in the sql.yml to `MYSQL`.
+* If you use MariaDB, no action is needed.
 
 ## Multi-Instance / Multi-Proxy Support
 
