@@ -13,4 +13,5 @@ If you are interested in a guide for upgrading to LibertyBans 0.8.x to 1.0.0, wh
 * All SQL queries are rewritten to use JOOQ. The build runs JOOQ's code generation. This change enables PostgreSQL compatibility, as queries previously used back-ticks.
 * Integration tests now start instances of PostgreSQL in addition to MariaDB.
 * Flyway is updated to 8.x
+* The event scheduler feature for MySQL/MariaDB has been removed. Its marginal benefit does not justify the maintenance cost.
 
