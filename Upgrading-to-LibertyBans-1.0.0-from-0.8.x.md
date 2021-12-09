@@ -41,3 +41,8 @@ If you forgot to enable `version1-compatibility-mode`, the upgrade will still wo
 
 After you upgrade to 1.0.0, it is safe to remove `version1-compatibility-mode` since this option does not exist in 1.0.0
 
+## Non-Breaking Changes
+
+There are some improvements which are non-breaking, but might be useful to know.
+
+* The event scheduler feature (`mariadb.use-event-scheduler` in the sql.yml) has been removed. This feature existed solely as a minor performance optimization. If you were using this feature before, you can drop the event with `DROP EVENT IF EXISTS libertybans_refresher`
