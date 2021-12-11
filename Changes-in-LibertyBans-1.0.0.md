@@ -15,3 +15,5 @@ If you are interested in a guide for upgrading to LibertyBans 0.8.x to 1.0.0, wh
 * Flyway is updated to 8.x
 * The event scheduler feature for MySQL/MariaDB has been removed. Its marginal benefit does not justify the maintenance cost.
 * Added accepted value 'MYSQL' for `rdms-vendor` and require MySQL to be distinguished from MariaDB.
+* A new victim type, `VictimType.COMPOSITE` / `CompositeVictim`, has been added.
+* The toString(), hashCode(), and equals() implementations in PlayerVictim and AddressVictim have been changed for consistency's sake.
