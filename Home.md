@@ -1,3 +1,2 @@
-Welcome to the LibertyBans wiki.
 
-Please use the sidebar to navigate to the page of your choice.
+## This wiki location has been retired. Please use https://libertybans.org where the wiki is now located
