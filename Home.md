@@ -1,2 +1,2 @@
 
-## This wiki location has been retired. Please use https://libertybans.org where the wiki is now located
+## This wiki location has been retired. Please use [docs.libertybans.org](https://docs.libertybans.org/) where the wiki is now located
